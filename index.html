@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ritik Bhai 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+position:relative;
+}
+
+.active{display:flex;}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+max-width:90%;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+}
+
+.yes{background:#00c853;color:white;}
+.no{background:#d50000;color:white;position:absolute;}
+
+/* hearts */
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h2>Kya tum mere sabse achhe bhai banoge? 💙</h2>
+<button class="yes" onclick="nextPage(2)">Yes</button>
+<button class="no" id="noBtn">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="card">
+<h2>Ritik Bhai 💙</h2>
+<p>
+Tu sirf dost nahi,<br>
+tu ek strong bhai hai jo hamesha saath deta hai 💪
+</p>
+<button class="yes" onclick="nextPage(3)">Next ➡</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="card">
+<h2>Shayari ✨</h2>
+<p>
+Dosti lafzon ki mohtaaj nahi hoti,<br>
+Har pal me ek awaaz nahi hoti,<br>
+Par jo har waqt saath rahe,<br>
+Woh bhai se kam nahi hota 💙
+</p>
+<button class="yes" onclick="nextPage(4)">Next ➡</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="card">
+<h2>📜 Kavita for Ritik Bhai 💙</h2>
+
+<p>
+Zindagi ki raahon me ek saathi mila,<br>
+Jisne har dukh me haath mera thaama,<br>
+Na koi rishta khoon ka tha humara,<br>
+Phir bhi dil ne use bhai maana 💙<br><br>
+
+Woh hasata hai, woh samjhata hai,<br>
+Gusse me bhi pyaar dikhata hai,<br>
+Aisa bhai naseeb se milta hai,<br>
+Jo har mod par saath nibhata hai 🤝
+</p>
+
+<h2>🤗 Virtual Hug For You 🤗</h2>
+</div>
+</div>
+
+<script>
+function nextPage(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+n).classList.add('active');
+}
+
+// NO button escape
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", ()=>{
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 100);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+});
+
+// ❤️ hearts animation
+setInterval(()=>{
+let heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤️";
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = (15 + Math.random()*25) + "px";
+heart.style.animationDuration = (3 + Math.random()*3) + "s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+},300);
+</script>
+
+</body>
+</html>
